@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Редактирование идеи</title>
+    <style>
+        body {
+            background-color: lightgrey;
+               }
+    </style>
+</head>
+<body>
+<h1>Редактировать идею</h1>
+
+<hr>
+
+<div th:if="${error}" style="color: red; margin-bottom: 1rem; font-weight: bold;">
+    Ошибка: <span th:text="${error}"></span>
+</div>
+
+<form th:object="${innovation}"
+      th:action="@{/update/{id}(id=${innovation.id})}"
+      method="post">
+
+    <div style="margin-bottom: 0.5rem;">
+        <label><strong>Название идеи</strong></label><br>
+        <input type="text" th:field="*{nameInnovation}" required class="form-control" style="width: 400px;">
+    </div>
+
+    <div style="margin-bottom: 0.5rem;">
+        <label><strong>Актуальность, проблема</strong></label><br>
+        <textarea th:field="*{relevance}" rows="3" required class="form-control" style="width: 400px;"></textarea>
+    </div>
+
+    <div style="margin-bottom: 0.5rem;">
+        <label><strong>Решение (Что было сделано)</strong></label><br>
+        <textarea th:field="*{solution}" rows="3" required class="form-control" style="width: 400px;"></textarea>
+    </div>
+
+    <div style="margin-bottom: 0.5rem;">
+        <label><strong>Эффективность (Результат)</strong></label><br>
+        <input type="text" th:field="*{efficiency}" required class="form-control" style="width: 400px;">
+    </div>
+
+    <div style="margin-bottom: 0.5rem;">
+        <label><strong>Объект внедрения (Здание)</strong></label><br>
+        <input type="text" th:field="*{building}" required class="form-control" style="width: 400px;">
+    </div>
+
+    <div style="margin-bottom: 0.5rem;">
+        <label><strong>Инвентарный номер (AssetNumber)</strong></label><br>
+        <input type="text" th:field="*{assetNumber}" required class="form-control" style="width: 400px;">
+    </div>
+
+    <div style="margin-bottom: 0.5rem;">
+        <label><strong>Автор</strong></label><br>
+        <input type="text" th:field="*{author}" required class="form-control" style="width: 400px;">
+    </div>
+
+    <div style="margin-bottom: 0.5rem;">
+        <label><strong>Асистент (содействующее лицо)</strong></label><br>
+        <input type="text" th:field="*{assisting}" required class="form-control" style="width: 400px;">
+    </div>
+
+    <hr>
+
+    <button type="submit" class="btn btn-success">Сохранить изменения</button>
+    <a th:href="@{/}" class="btn btn-secondary">Отмена</a>
+
+
+</form>
+
+
+</body>
+</html>

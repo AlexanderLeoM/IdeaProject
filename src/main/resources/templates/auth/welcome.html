@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Добро пожаловать!</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+        <style>
+        body {
+            background-image: url('/Picture.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            min-height: 100vh;
+            color: #fff;
+        }
+        .content-box {
+            background: rgba(0, 0, 0, 0.2);
+            padding: 40px;
+            border-radius: 12px;
+        }
+    </style>
+
+</head>
+<body>
+<main class="min-vh-100 d-flex flex-column justify-content-center align-items-center text-center">
+   <div class="content-box">
+       <h2 class="mb-3">Добро пожаловать </h2>
+       <h1 class="mb-3"> <b>Генератор ИДЕЙ</b> </h1>
+       <p class="mb-4">Пожалуйста, войдите или зарегистрируйтесь.</p>
+
+       <div class="d-flex gap-2 justify-content-center" >
+           <a th:href="@{/auth/login}" class="btn btn-primary">Войти</a>
+           <a th:href="@{/auth/register}" class="btn btn-secondary">Регистрация</a>
+       </div>
+
+   </div>
+
+
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+</body>
+</html>

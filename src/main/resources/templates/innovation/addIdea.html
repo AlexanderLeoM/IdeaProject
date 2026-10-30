@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Новая идея</title>
+    <style>
+        body {
+            background-color: lightgrey;
+               }
+    </style>
+</head>
+<body>
+<h1>Новая идея</h1>
+<hr>
+<a href="/">Вернуться к списку моих идей</a>
+<hr>
+<div th:if="${error}" style="color: red; margin-bottom: 1rem; font-weight: bold;">
+    Ошибка: <span th:text="${error}"></span>
+</div>
+<form method="post" action="/create-service">
+    <label for="nameInnovation">Название идеи:</label><br>
+    <input id="nameInnovation" name="nameInnovation" required><br>
+
+    <label for="relevance">Актуальность, проблема:</label><br>
+    <input id="relevance" name="relevance" required><br>
+
+    <label for="solution">Решение (Что было сделано):</label><br>
+    <input id="solution" name="solution" required><br>
+
+    <label for="efficiency">Эффективность (Результат):</label><br>
+    <input id="efficiency" name="efficiency" required><br>
+
+    <label for="building">Объект внедрения:</label><br>
+    <input id="building" name="building" required><br>
+
+    <label for="assetNumber">Инвентарный номер:</label><br>
+    <input id="assetNumber" name="assetNumber" required><br>
+
+    <label for="author">Автор:</label><br>
+    <input id="author" name="author" required><br>
+
+    <label for="assisting">Асистент (содействующее лицо):</label><br>
+    <input id="assisting" name="assisting" required><br>
+
+    <button type="submit">Добавить идею с описанием</button>
+
+    </form>
+</body>
+</html>

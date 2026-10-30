@@ -1,0 +1,14 @@
+spring:
+  application:
+    name: spring
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/todo_list_webapp
+    username: postgres
+    password: 1234567890
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
